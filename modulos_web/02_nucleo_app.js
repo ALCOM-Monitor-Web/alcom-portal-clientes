@@ -179,4 +179,4 @@ function copiarCove(b){const c=b.dataset.c,f=b.dataset.f,i=b.dataset.i;if(naviga
 
 
 function cerrarSesion(){localStorage.setItem("ALCOM_LOCK","1");localStorage.removeItem("ALCOM_ENT");localStorage.removeItem("ALCOM_PWD");sessionStorage.removeItem("ALCOM_ENT");sessionStorage.removeItem("ALCOM_PWD");location.reload();}
-let _tkPos=0;setInterval(()=>{const t=document.getElementById("tickerTexto");if(!t)return;t.style.animation="none";const w=t.scrollWidth/2;if(w>10){_tkPos-=1.2;if(Math.abs(_tkPos)>=w)_tkPos=0;t.style.transform="translateX("+_tkPos+"px)";}},25);
+let _tkPos=0,_tkT0=0;function _tkStep(ts){if(!_tkT0)_tkT0=ts;const dt=Math.min(50,ts-_tkT0);_tkT0=ts;const t=document.getElementById("tickerTexto");if(t){t.style.animation="none";const w=t.offsetWidth/2;if(w>10){_tkPos-=(dt*0.055);if(-_tkPos>=w)_tkPos+=w;t.style.transform="translate3d("+_tkPos.toFixed(1)+"px,0,0)";}}requestAnimationFrame(_tkStep);}requestAnimationFrame(_tkStep);
